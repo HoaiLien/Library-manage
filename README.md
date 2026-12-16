@@ -1,309 +1,205 @@
-# Simple PHP MVC Framework (no composer) V2.0
+# Library Management System
 
-## Table of Content:
+A library management system that helps libraries digitize book, reader, borrowing, return, and fine-handling operations. The project is built with PHP using the MVC pattern, MySQL, and no Composer dependencies.
 
-* [Requirement](#requirement)
-* [Installation](#installation)
-* [Usage](#usage)
-* [Configuration](#configuration)
-* [Routing](#routing)
-* [Controller](#controller)
-* [Migration](#migration)
-* [Database and Models](#database-and-models)
-* [Helper functions](#helper-functions)
-    * [view()](#view)
-    * [redirect()](#redirect)
-    * [public_dir()](#public_dir)
-    * [abort()](#abort)
-    * [dd()](#dd)
+## Table of Contents
 
-<br>
+- [Key Features](#key-features)
+- [Role Permissions](#role-permissions)
+- [System Requirements](#system-requirements)
+- [Installation](#installation)
+- [Project Structure](#project-structure)
+- [Business Workflows](#business-workflows)
+- [Function Map](#function-map)
+- [Future Improvements](#future-improvements)
+- [Contributing](#contributing)
+- [License](#license)
 
-## Requirement
+## Key Features
 
-PHP 8.0+
+### Authentication and Authorization
+
+- Log in with an email address or username and password.
+- Log out and securely end the active session.
+- Assign permissions according to the Admin and User roles.
+
+### Book Management
+
+- Add, update, search, and delete books.
+- Validate required fields, duplicate book IDs, and non-negative quantities.
+- Display remaining quantity, book status, and shelf location.
+- Search without case sensitivity and support Vietnamese keywords without diacritics.
+- Prevent deleting or reducing stock below the number of books currently on loan.
+
+### Reader Management
+
+- Add and update reader information.
+- Validate duplicate reader IDs, email addresses, and phone number formats.
+- Search readers by ID, full name, phone number, or email.
+- Display the reader account status.
+
+### Borrowing Management
+
+- Select a reader and check the account status before creating a borrow record.
+- Search and select books while checking stock availability and borrowing limits.
+- Automatically generate the borrow record ID, borrow date, and due date.
+- Track records as borrowed, returned, or overdue.
+
+### Return and Fine Management
+
+- Search borrow records by record ID or reader ID.
+- Record the actual return date of each book.
+- Update return status and the quantity of books available for loan.
+- Detect overdue books and calculate fines using the rate configured by the Admin.
+- Record fine payments, outstanding balances, payment dates, and processing staff.
+- View overdue books with the related reader and borrowing information.
+
+## Role Permissions
+
+| Role | Access |
+|---|---|
+| **Admin** | Manage accounts and permissions, books, readers, borrow and return records, and fine rates |
+| **User** | Log in, search books, view their own borrowing records and statuses, and view overdue information |
+
+## System Requirements
+
+- PHP 8.0 or later
+- MySQL or MariaDB
+- A PHP-compatible web server:
+  - PHP Built-in Server for development
+  - Apache with `mod_rewrite` for deployment
+- A modern web browser
 
 ## Installation
 
-1- Download Zip and extract.
+### 1. Download the source code
 
-2- Run Migration:
-
-```shell
-  php mil.php
+```bash
+git clone https://github.com/hovanquan265/Library-management.git
+cd Library-management
 ```
 
-3- Run server:
+Alternatively, download the ZIP archive and extract it to your preferred directory.
 
-```shell
-php -S localhost:80
+### 2. Create the database
+
+Create or import the database using `database/library.sql`. To use custom database credentials or URLs, copy `.env.example` to `.env` and update the environment values.
+
+```bash
+mysql -u root -p < database/library.sql
 ```
 
-## Usage
+The database configuration is loaded by `config/database.php`.
 
-### Configuration
+### 3. Configure the environment
 
-* set database configuration on `Core/config.php`.
-* access to configs using `config()` function
+Copy `.env.example` to `.env` and update the values as needed.
 
-```php
-echo config("db_name"); // php_mvc_framework
+| Variable | Description | Default |
+|---|---|---|
+| `DB_HOST` | Database host | `localhost` |
+| `DB_DATABASE` | Database name | `library_management` |
+| `DB_USERNAME` | Database username | `root` |
+| `DB_PASSWORD` | Database password | Empty |
+| `APP_URL` | Application base URL | Empty |
+| `ASSET_URL` | Public assets base path | `/public` |
+
+### 4. Start the application
+
+For a development environment:
+
+```bash
+php -S localhost:8080 -t public
 ```
 
-### Routing
+Then open `http://localhost:8080` in a browser.
 
-you can define routes on `/Routes.php`;
+## Project Structure
 
-* `url`  for access url.
-* `name` for route name that can access with `route()` function.
-* `controller` for controller class
-* `method` for controller callback method
-
-```php
-[
-    "url" => "/welcome",
-    "name" => "welcome",
-    "controller" => Controllers\Welcome::class,
-    "method" => 'index'
-]
+```text
+Library-management/
+├── app/
+│   ├── Core/
+│   ├── Controllers/
+│   ├── Models/
+│   └── Views/
+├── config/
+│   └── database.php
+├── public/
+│   ├── index.php
+│   └── assets/
+├── routes/
+│   └── web.php
+├── database/
+│   └── library.sql
+├── docs/
+│   ├── UseCase.png
+│   ├── ERD.png
+│   ├── Wireframes/
+│   └── Report/
+├── tests/
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
-<br>
-<br>
-
-#### Route Parameters
-
-you can bind parameter to route using `{key}`:
-
-```php
-[
-    "url" => "/user/{id}/show",
-    "name" => "show_user",
-    "controller" => Controllers\Users::class,
-    "method" => 'show'
-]
-```
-
-The `show()` function should accept a parameter with `$id` name as following:
-
-```php
-class Users extends BaseController
-{
-    public function show($id)
-    {
-        // code    
-    }
-}
-```
-
-<br>
-<br>
-
-#### Getting Route By name
-
-you can get routes by its name:
-
-```php
-echo route('welcome'); // "localhost/welcome"
-```
-
-if your route has parameter you should define through an array:
-
-```php
-echo route('show_user', ['id' => 2]); // localhost/user/2/show
-```
-
-<br>
-
-## Controller
-
-You can make controllers within `/Controllers` directory.
-
-Controllers should extend `Core/BaseController.php`
-
-```php
-namespace Controllers;
-
-use Core\BaseController;
-
-class Users extends BaseController
-{
-    // methods
-}
-```
-
-<br>
-
-## Migration
-
-You can create migration files using cli commands
-
-start cli file by opening mil.php file
-
-```shell
-php mil.php
-```
-
-then you can create migration file by commands and migrations will be created in `Database` directory.
-
-> migrations should have 'name' and 'columns' keys, which 'columns' should be an array of columns.
-
-```php
-[
-    "name" => "users",
-    "columns" => [
-        "id INT AUTO_INCREMENT PRIMARY KEY",
-        "name VARCHAR(255) NOT NULL",
-    ]
-]
-```
-
-
-## Database and Models
-
-You can create model files within `/Models` directory. models should extend `Core/Model.php`:
-
-```php
-namespace Models;
-
-use Core\Model;
-
-class Users extends Model
-{
-    // methods
-}
-```
-
-if you created your model as controller name, you do not need to define model in controller.
-
-you can access it with `$this->Database` in controller:
-
-```php
-class Users extends BaseController
-{
-    public function show()
-    {
-        dd($this->Database->GetAllUsers());
-    }
-}
-```
-
-if you want to use another one you can define it in Controller:
-
-```php
-
-protected string $Model = "ShowUser";
-
-```
-
-there are four methods for CRUD that you have access in model.
-
-how to select:
-
-```php
- public function getUsers()
- {
-    $Query = "SELECT * FROM users WHERE is_active = ? AND id != ?";
-    $Data = [
-        1,
-        5
-    ];
-    return $this->InsertRow($Query,$Data);
- }
-```
-and other methods:
-```php
-$this->SelectRow($Query,$Data);
-$this->UpdateRow($Query,$Data);
-$this->DeleteRow($Query,$Data);
-```
-
-
-## Helper functions
-
-#### view()
-
-loads a view file from `View`:
-
-```php
-view('dashboard/profile'); // require View/dashboard/profile.php
-```
-
-you can pass data to view by `compact()` inner function.
-
-```php
-$Users = ['Milad','Ali']; // Data
-
-view('dashboard/profile',compact('Users'));
-
-// or
-
-view('dashboard/profile',['users'=>$Users])
-```
-
-then you can access data in view:
-
-```php
-<?php foreach ($Users as $User): ?>
-    <tr>
-        <td><?=$User?></td>
-    </tr>
-<?php endforeach; ?>
-```
-
-<br>
-
-#### redirect()
-
-redirect to route by passing route name or url:
-
-```php
-redirect('index'); // redirects to index route
-
-redirect('/dashboard/profile');
-```
-
-if route has parameter, you can pass it as in route function
-
-```php
-redirect('show_user', ['id' => 1 ]);
-```
-
-<br>
-
-#### public_dir()
-
-it returns string of file and public dir that defined in `config.php`:
-
-```php
-echo public_dir('style.css'); // http://localhost/public/style.css
-```
-
-<br>
-
-#### abort()
-
-this function abort execution with given status code.
-
-you can define view for it in `Views/errors`.
-
-<br>
-
-#### dd()
-
-it will die and dump what ever you give it.
-
-```php
-dd("hi"); // string(2) "hi"
-```
-
-
-# Contributing
-
-Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
-
-For any issue or feature request, please open an issue.
-
-# License
-
-[MIT License](https://choosealicense.com/licenses/mit/)
+## Business Workflows
+
+### Borrowing Books
+
+1. The Admin logs in and searches for a reader.
+2. The system checks the reader's account status.
+3. The Admin searches for and selects books.
+4. The system checks available stock and the reader's borrowing limit.
+5. The system creates a borrow record and automatically sets the record ID, borrow date, and due date.
+
+### Returning Books
+
+1. The Admin searches for a borrow record by record ID or reader ID.
+2. The Admin records the actual return date for each book.
+3. The system updates the borrow status and available stock.
+4. If the return is late, the system calculates the fine using the configured fine rate.
+5. The Admin records the fine payment and outstanding balance.
+
+## Function Map
+
+| ID | Module | Function | Actors | Priority |
+|---|---|---|---|---|
+| F-01 | Authentication | Login | Admin, User | MUST |
+| F-02 | Authentication | Logout | Admin, User | MUST |
+| F-03 | Authentication | Role and Permission Management | Admin | MUST |
+| F-04 | Book Management | Add Book | Admin | MUST |
+| F-05 | Book Management | Update Book | Admin | MUST |
+| F-06 | Book Management | Search Book | Admin, User | MUST |
+| F-07 | Reader Management | Add Reader | Admin | MUST |
+| F-08 | Reader Management | Update Reader | Admin | MUST |
+| F-09 | Reader Management | Search Reader | Admin | MUST |
+| F-10 | Borrow Management | Select Reader for Borrowing | Admin | MUST |
+| F-11 | Borrow Management | Select Books for Borrowing | Admin | MUST |
+| F-12 | Borrow Management | Create Borrow Record | Admin | MUST |
+| F-13 | Borrow Management | View Borrow Records | Admin, User | MUST |
+| F-14 | Borrow Management | Track Borrow Status | Admin, User | MUST |
+| F-15 | Return and Fine Management | Search Borrow Record for Return | Admin | MUST |
+| F-16 | Return and Fine Management | Record Book Return | Admin | MUST |
+| F-17 | Return and Fine Management | Calculate Fine | Admin | MUST |
+| F-18 | Return and Fine Management | Record Fine Payment | Admin | MUST |
+| F-19 | Book Management | Delete Book | Admin | SHOULD |
+| F-20 | Borrow Management | Search and Filter Borrow Records | Admin, User | COULD |
+| F-21 | Return and Fine Management | View Overdue Books | Admin, User | SHOULD |
+| F-22 | Return and Fine Management | Set Fine Rate | Admin | COULD |
+
+## Future Improvements
+
+- Complete the interface and business forms for every module.
+- Add consistent validation and error notifications.
+- Add pagination for book, reader, and borrow-record results.
+- Add Vietnamese diacritic-insensitive search and borrow-record status filters.
+- Add automated tests for borrowing, returning, and fine calculation workflows.
+
+## Contributing
+
+For major changes, open an issue before creating a pull request to discuss the proposed change. Pull requests should describe the purpose of the change, testing steps, and any impact on data or the interface.
+
+## License
+
+This project is licensed under the [MIT License](LICENCE).
