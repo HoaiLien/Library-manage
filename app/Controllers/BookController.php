@@ -10,6 +10,8 @@ class BookController extends BaseController
 
     public function index(): void
     {
+        $this->requireLogin();    
+
         $books = [];
 
         if ($this->database) {

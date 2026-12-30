@@ -20,4 +20,18 @@ class BaseController
             $this->database = new $modelClass();
         }
     }
+
+    protected function requireLogin (): void {
+        if (empty($_SESSION['user'])) {
+            redirect ('login');
+        }
+    }
+
+    protected function requireAdmin(): void {
+        $this -> requireLogin();
+        
+        if ($_SESSION['user'] ['role'] !== 'Admin') {
+            abort(403);
+        }
+    }
 }

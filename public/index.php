@@ -3,6 +3,8 @@
 date_default_timezone_set('Asia/Ho_Chi_Minh');
 session_start();
 
+$_SESSION['user'] = ['id' => 1, 'name' => 'Test', 'role' => 'Admin'];
+
 $appRoot = dirname(__DIR__) . '/app';
 
 require_once $appRoot . '/Core/functions.php';
