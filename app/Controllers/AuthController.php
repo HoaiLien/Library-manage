@@ -10,6 +10,7 @@ class AuthController extends BaseController
 
     public function login(): void
     {
+        $this->redirectIfLoggedIn();
         view('auth/login');
     }
 
@@ -17,7 +18,7 @@ class AuthController extends BaseController
     {
         session_unset();
         session_destroy();
-        redirect('index');
+        redirect('login');
     }
 
   // FR-01: Đăng ký

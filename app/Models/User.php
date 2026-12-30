@@ -3,6 +3,7 @@
 namespace Models;
 
 use Core\Model;
+use PDOException;
 
 class User extends Model
 {

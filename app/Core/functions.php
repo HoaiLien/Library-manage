@@ -54,11 +54,11 @@ function abort(int $code = 404): void
 
     if (file_exists($errorView)) {
         view("errors/$code");
-        return;
+    } else {
+        echo "Error $code";
     }
 
-    echo "Error $code";
-    exit;
+    exit;   // dưng luôn chương trình
 }
 // Tạo mã bí mật cho form (chống giả mạo yêu cầu - CSRF)
 function csrf_token(): string

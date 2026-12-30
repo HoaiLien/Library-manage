@@ -1,12 +1,8 @@
-// Nút Show / Hide mật khẩu ở trang đăng nhập
-const toggleButton = document.getElementById('toggle-password');
-
-if (toggleButton) {
-    toggleButton.addEventListener('click', function() {
-        const password = document.getElementById('password');
-        const isHidden = password.type === 'password';
-
-        password.type = isHidden ? 'text' : 'password';
-        toggleButton.textContent = isHidden ? 'Hide' : 'Show';
+document.querySelectorAll('.toggle').forEach(function (button) {
+    button.addEventListener('click', function () {
+        const input = document.getElementById(button.dataset.target);
+        const isHidden = input.type === 'password';
+        input.type = isHidden ? 'text' : 'password';
+        button.textContent = isHidden ? 'Hide' : 'Show';
     });
-}
+});

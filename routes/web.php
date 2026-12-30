@@ -38,4 +38,19 @@ return [
         'controller' => \Controllers\UserController::class,
         'method' => 'index',
     ],
+
+    // feature/ view book list
+    [
+        'url' => '/admin/books',
+        'name' => 'books',
+        'controller' => \Controllers\BookController::class,
+        'method' => 'manage',
+    ],
+
+        [
+        'url' => '/authenticate',
+        'name' => 'authenticate',
+        'controller' => \Controllers\AuthController::class,
+        'method' => 'authenticate',
+    ],
 ];
