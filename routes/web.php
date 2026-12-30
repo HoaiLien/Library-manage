@@ -14,10 +14,28 @@ return [
         'method' => 'login',
     ],
     [
+        'url' => '/register',
+        'name' => 'register',
+        'controller' => \Controllers\AuthController::class,
+        'method' => 'register',
+    ],
+    [
         'url' => '/logout',
         'name' => 'logout',
         'controller' => \Controllers\AuthController::class,
         'method' => 'logout',
+    ],
+    [
+        'url' => '/my-loans',
+        'name' => 'loans',
+        'controller' => \Controllers\BorrowController::class,
+        'method' => 'myLoans',
+    ],
+    [
+        'url' => '/history',
+        'name' => 'history',
+        'controller' => \Controllers\BorrowController::class,
+        'method' => 'history',
     ],
     [
         'url' => '/borrow',

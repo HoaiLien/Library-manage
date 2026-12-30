@@ -13,10 +13,15 @@ class AuthController extends BaseController
         view('auth/login');
     }
 
+    public function register(): void
+    {
+        view('auth/register');
+    }
+
     public function logout(): void
     {
         session_unset();
         session_destroy();
-        redirect('index');
+        redirect('login');
     }
 }

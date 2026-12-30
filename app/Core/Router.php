@@ -31,7 +31,7 @@ class Router
         if ($this->controller && $this->method) {
             $instance = new $this->controller();
             $method = $this->method;
-            $instance->$method(...$this->parameters);
+            $instance->$method(...array_values($this->parameters)); // đã sửa
             return;
         }
 
@@ -64,6 +64,8 @@ class Router
 
     private function validateRoute(string $routeUrl): bool
     {
+        $this->parameters = []; // đã thêm
+
         $routeParts = array_values(array_filter(explode('/', $routeUrl)));
         $urlParts = array_values(array_filter(explode('/', $this->path)));
 

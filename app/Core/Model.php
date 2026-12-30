@@ -2,54 +2,79 @@
 
 namespace Core;
 
-use PDO;
-use PDOException;
-
 class Model
 {
-    public function connect(): ?PDO
+    // Kết nối database, chỉ kết nối một lần
+    public function connect(): \mysqli
     {
-        $dsn = sprintf(
-            'mysql:host=%s;dbname=%s;charset=utf8mb4',
-            config('host'),
-            config('db_name')
-        );
+        static $conn = null;
 
-        try {
-            $connection = new PDO($dsn, config('user'), config('pass'), [
-                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            ]);
-            return $connection;
-        } catch (PDOException $exception) {
-            dd($exception->getMessage());
+        if ($conn === null) {
+            $host = "localhost";
+            $user = "root";
+            $password = "";
+            $database = "library_management";
+
+            mysqli_report(MYSQLI_REPORT_OFF);
+            $conn = mysqli_connect($host, $user, $password, $database);
+
+            if (!$conn) {
+                die("Connection failed: " . mysqli_connect_error());
+            }
+
+            mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+            mysqli_set_charset($conn, 'utf8mb4');
         }
+
+        return $conn;
     }
 
+    // Chạy câu SQL, giá trị truyền riêng để an toàn
+    private function run(string $sql, array $values): \mysqli_stmt
+    {
+        $statement = mysqli_prepare($this->connect(), $sql);
+
+        if ($values) {
+            $types = str_repeat('s', count($values));
+            mysqli_stmt_bind_param($statement, $types, ...array_values($values));
+        }
+
+        mysqli_stmt_execute($statement);
+
+        return $statement;
+    }
+
+    // Lấy dữ liệu
     public function selectRow(string $sql, array $values = [], bool $fetch = false)
     {
-        $statement = $this->connect()->prepare($sql);
-        $statement->execute($values);
-        return $fetch ? $statement->fetch() : $statement->fetchAll();
+        $result = mysqli_stmt_get_result($this->run($sql, $values));
+
+        return $fetch
+            ? mysqli_fetch_assoc($result)
+            : mysqli_fetch_all($result, MYSQLI_ASSOC);
     }
 
+    // Thêm dữ liệu
     public function insertRow(string $sql, array $values = [], bool $lastId = false)
     {
-        $connection = $this->connect();
-        $statement = $connection->prepare($sql);
-        $success = $statement->execute($values);
-        return $success ? ($lastId ? $connection->lastInsertId() : true) : false;
+        $this->run($sql, $values);
+
+        return $lastId ? mysqli_insert_id($this->connect()) : true;
     }
 
+    // Sửa dữ liệu
     public function updateRow(string $sql, array $values = []): bool
     {
-        $statement = $this->connect()->prepare($sql);
-        return $statement->execute($values);
+        $this->run($sql, $values);
+
+        return true;
     }
 
+    // Xóa dữ liệu
     public function deleteRow(string $sql, array $values = []): bool
     {
-        $statement = $this->connect()->prepare($sql);
-        return $statement->execute($values);
+        $this->run($sql, $values);
+
+        return true;
     }
 }

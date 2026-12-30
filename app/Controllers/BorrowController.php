@@ -12,4 +12,14 @@ class BorrowController extends BaseController
     {
         view('borrow/index');
     }
+
+    public function myLoans(): void
+    {
+        view('member/loans');
+    }
+
+    public function history(): void
+    {
+        view('member/history');
+    }
 }

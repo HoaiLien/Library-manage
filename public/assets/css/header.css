@@ -1,0 +1,100 @@
+body {
+    margin: 0;
+    font-family: Figtree, system-ui, sans-serif;
+    background: #faf7f5;
+}
+
+.site-header {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 28px;
+    padding: 12px 24px;
+    background: #fff;
+    border-bottom: 1px solid #e2dad2;
+}
+
+.site-header * {
+    box-sizing: border-box;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #1f1d1b;
+}
+
+.brand-logo {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    background: #496553;
+    border-radius: 8px;
+}
+
+.brand b {
+    display: block;
+    font-size: 16px;
+}
+
+.brand small {
+    display: block;
+    font-size: 12px;
+    color: #4e4742;
+}
+
+.site-nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.site-nav a {
+    padding: 10px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4e4742;
+}
+
+.site-nav a:hover {
+    background: #f3ede8;
+}
+
+.site-nav a.on {
+    background: #9dbba6;
+    color: #103826;
+}
+
+.account {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    font-size: 13px;
+}
+
+.user-pill {
+    padding: 6px 12px;
+    background: #f3ede8;
+    border: 1px solid #cec6bf;
+    border-radius: 99px;
+}
+
+.logout {
+    padding: 7px 12px;
+    border: 1px solid #cec6bf;
+    border-radius: 8px;
+    color: #ba1a1a;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.logout:hover {
+    background: #ffdad6;
+}
