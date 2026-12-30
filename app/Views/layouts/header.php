@@ -6,14 +6,14 @@
     <link rel="stylesheet" href="<?= public_dir('assets/css/style.css') ?>">
     <title><?= htmlspecialchars($title ?? 'Library Management System') ?></title>
 </head>
-<>
     <?php $user = $_SESSION['user'] ?? null; ?>
     <?php if ($user): ?>
-        <nav>
+        <nav class="main-nav">
             <a href="<?= route('index') ?>">Sách</a>
             <?php if ($user['role']==='Admin'): ?>
                 <a href="<?= route('users') ?>">Thành viên</a>
                 <a href="<?= route('borrow') ?>">Phiếu mượn</a>
+                <a href="<?= route('books') ?>">Quản lý sách</a>
             <?php endif; ?>
             <a href="<?= route('logout') ?>">Đăng xuất</a>
         </nav>
