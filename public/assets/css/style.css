@@ -1,0 +1,140 @@
+/* ===== Giao diện Register / Login ===== */
+
+.auth-page {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    min-height: 100vh;
+    background: #f9f6f3;
+}
+
+.auth-page * {
+    box-sizing: border-box;
+}
+
+.auth-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px;
+    background: #486653;
+    color: #fff;
+}
+
+.auth-side h2 {
+    font-size: 2rem;
+    line-height: 1.25;
+}
+
+.auth-side .note {
+    padding: 12px;
+    background: rgba(255, 255, 255, .1);
+    border-radius: 6px;
+}
+
+.auth-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 520px;
+    padding: 36px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.auth-card h1 {
+    margin: 10px 0 0;
+    font-size: 2.0rem;
+}
+
+.auth-card p {
+    font-size: 1rem;
+}
+
+.auth-card .badge {
+    padding: 3px 10px;
+    background: #9bbba6;
+    border-radius: 20px;
+    font-size: .9rem;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.auth-card label {
+    margin-top: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.password-box {
+    display: flex;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.password-box:focus-within {
+    border-color: #486653;
+    box-shadow: 0 0 0 2px #9bbba6;
+}
+
+.password-box input,
+#login {
+    width: 100%;
+    padding: 10px;
+    border: 0;
+    font-size: 1.05rem;
+    background: transparent;
+}
+
+#login {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.auth-card .toggle {
+    align-self: center;
+    border: 0;
+    background: none;
+    color: #486653;
+}
+
+.auth-card .primary {
+    margin-top: 12px;
+    padding: 14px;
+    border: 0;
+    border-radius: 6px;
+    background: #486653;
+    color: #fff;
+    font-weight: 600;
+}
+
+.auth-card .switch {
+    border-top: 1px solid #eee;
+    padding-top: 14px;
+    text-align: center;
+    font-size: 1rem;
+}
+
+.auth-card a {
+    color: #486653;
+    font-weight: 600;
+}
+
+@media (max-width: 760px) {
+    .auth-page {
+        grid-template-columns: 1fr;
+    }
+    .auth-side h2 {
+        font-size: 1.4rem;
+    }
+}

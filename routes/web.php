@@ -13,6 +13,13 @@ return [
         'controller' => \Controllers\AuthController::class,
         'method' => 'login',
     ],
+     [
+        'url' => '/register',
+        'name' => 'register',
+        'controller' => \Controllers\AuthController::class,
+        'method' => 'register',
+    ],
+
     [
         'url' => '/logout',
         'name' => 'logout',

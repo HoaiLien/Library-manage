@@ -8,5 +8,6 @@ return [
     'pass' => getenv('DB_PASSWORD') ?: '',
     'subdirectory' => getenv('APP_SUBDIRECTORY') ?: '',
     'app_url' => getenv('APP_URL') ?: '',
-    'public_url' => getenv('ASSET_URL') ?: '/public',
+    'public_url' => getenv('ASSET_URL') ?: '',
 ];
+

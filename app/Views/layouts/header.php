@@ -7,3 +7,10 @@
     <title><?= htmlspecialchars($title ?? 'Library Management System') ?></title>
 </head>
 <body>
+    <?php if (isset($_SESSION['user_id'])): ?>
+    <nav>
+        <span>Hello, <?= htmlspecialchars($_SESSION['user_name']) ?></span>
+        <a href="<?= route('logout') ?>">Logout</a>
+    </nav>
+<?php endif; ?>
+

@@ -13,3 +13,4 @@ class UserController extends BaseController
         view('admin/users');
     }
 }
+
