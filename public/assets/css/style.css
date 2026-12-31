@@ -240,3 +240,13 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
     background: var(--primary);
     color: #fff;
 }
+
+/* Thông báo ở form Login / Register */
+.error { color: #a32d2d; }
+.success { color: #1f5c4a; }
+
+/* Cho trang Login / Register rộng hết màn hình */
+.container:has(.auth-page) {
+    max-width: none;
+    padding: 0;
+}
