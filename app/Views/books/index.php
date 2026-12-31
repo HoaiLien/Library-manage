@@ -2,7 +2,8 @@
 <?php require dirname(__DIR__) . '/layouts/header.php'; ?>
 <main class="container">
     <h1>Library Books</h1>
-    <table>
+    <div class="table-wrap">
+    <table class="book-table">
         <thead>
             <tr>
                 <th>ID</th>
@@ -22,5 +23,6 @@
         <?php endforeach; ?>
         </tbody>
     </table>
+    </div>
 </main>
 <?php require dirname(__DIR__) . '/layouts/footer.php'; ?>

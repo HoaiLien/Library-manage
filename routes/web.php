@@ -13,6 +13,13 @@ return [
         'controller' => \Controllers\AuthController::class,
         'method' => 'login',
     ],
+     [
+        'url' => '/register',
+        'name' => 'register',
+        'controller' => \Controllers\AuthController::class,
+        'method' => 'register',
+    ],
+
     [
         'url' => '/logout',
         'name' => 'logout',
@@ -30,5 +37,20 @@ return [
         'name' => 'users',
         'controller' => \Controllers\UserController::class,
         'method' => 'index',
+    ],
+
+    // feature/ view book list
+    [
+        'url' => '/admin/books',
+        'name' => 'books',
+        'controller' => \Controllers\BookController::class,
+        'method' => 'manage',
+    ],
+
+        [
+        'url' => '/authenticate',
+        'name' => 'authenticate',
+        'controller' => \Controllers\AuthController::class,
+        'method' => 'authenticate',
     ],
 ];

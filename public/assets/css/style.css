@@ -1,0 +1,252 @@
+/* ===== Giao diện Register / Login ===== */
+
+.auth-page {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    min-height: 100vh;
+    background: #f9f6f3;
+}
+
+.auth-page * {
+    box-sizing: border-box;
+}
+
+.auth-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px;
+    background: #486653;
+    color: #fff;
+}
+
+.auth-side h2 {
+    font-size: 2rem;
+    line-height: 1.25;
+}
+
+.auth-side .note {
+    padding: 12px;
+    background: rgba(255, 255, 255, .1);
+    border-radius: 6px;
+}
+
+.auth-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 520px;
+    padding: 36px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.auth-card h1 {
+    margin: 10px 0 0;
+    font-size: 2.0rem;
+}
+
+.auth-card p {
+    font-size: 1rem;
+}
+
+.auth-card .badge {
+    padding: 3px 10px;
+    background: #9bbba6;
+    border-radius: 20px;
+    font-size: .9rem;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.auth-card label {
+    margin-top: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.password-box {
+    display: flex;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.password-box:focus-within {
+    border-color: #486653;
+    box-shadow: 0 0 0 2px #9bbba6;
+}
+
+.password-box input,
+#login {
+    width: 100%;
+    padding: 10px;
+    border: 0;
+    font-size: 1.05rem;
+    background: transparent;
+}
+
+#login {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.auth-card .toggle {
+    align-self: center;
+    border: 0;
+    background: none;
+    color: #486653;
+}
+
+.auth-card .primary {
+    margin-top: 12px;
+    padding: 14px;
+    border: 0;
+    border-radius: 6px;
+    background: #486653;
+    color: #fff;
+    font-weight: 600;
+}
+
+.auth-card .switch {
+    border-top: 1px solid #eee;
+    padding-top: 14px;
+    text-align: center;
+    font-size: 1rem;
+}
+
+.auth-card a {
+    color: #486653;
+    font-weight: 600;
+}
+
+@media (max-width: 760px) {
+    .auth-page {
+        grid-template-columns: 1fr;
+    }
+    .auth-side h2 {
+        font-size: 1.4rem;
+    }
+} 
+/* ===== Màu dùng chung ===== */
+:root {
+    --primary: #1f5c4a;   /* xanh lá đậm */
+    --bg: #f5f7f6;
+    --border: #d5ddda;
+    --text: #1d2523;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* ===== Thanh menu ===== */
+.main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 10px 24px;
+    background: var(--primary);
+}
+.main-nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+}
+.main-nav a:hover { background: rgba(255, 255, 255, 0.15); }
+.main-nav a:last-child { margin-left: auto; } /* Đăng xuất nằm bên phải */
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px 24px;
+}
+
+/* ===== Ô tìm kiếm và nút ===== */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.search-form { display: flex; gap: 8px; }
+
+input, button {
+    font: inherit;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+button { background: #fff; cursor: pointer; }
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+.btn-danger { color: #a32d2d; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ===== Bảng sách ===== */
+.table-wrap { overflow-x: auto; } /* màn hình nhỏ thì cuộn ngang */
+
+.book-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+.book-table th, .book-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+.book-table th { background: #e4ece9; }
+.book-table tbody tr:hover { background: #f0f5f3; }
+.actions { white-space: nowrap; }
+
+/* ===== Phân trang ===== */
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 16px;
+}
+.pagination a, .pagination strong {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: #fff;
+    color: var(--primary);
+    text-decoration: none;
+}
+.pagination strong {
+    background: var(--primary);
+    color: #fff;
+}
+
+/* Thông báo ở form Login / Register */
+.error { color: #a32d2d; }
+.success { color: #1f5c4a; }
+
+/* Cho trang Login / Register rộng hết màn hình */
+.container:has(.auth-page) {
+    max-width: none;
+    padding: 0;
+}

@@ -2,7 +2,6 @@
 
 date_default_timezone_set('Asia/Ho_Chi_Minh');
 session_start();
-
 $appRoot = dirname(__DIR__) . '/app';
 
 require_once $appRoot . '/Core/functions.php';

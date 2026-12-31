@@ -54,9 +54,41 @@ function abort(int $code = 404): void
 
     if (file_exists($errorView)) {
         view("errors/$code");
-        return;
+    } else {
+        echo "Error $code";
     }
 
-    echo "Error $code";
-    exit;
+    exit;   // dưng luôn chương trình
 }
+// Tạo mã bí mật cho form (chống giả mạo yêu cầu - CSRF)
+function csrf_token(): string
+{
+    return $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
+}
+
+function verify_csrf(): void
+{
+    $token = $_POST['csrf'] ?? '';
+
+    if (!is_string($token) || !hash_equals(csrf_token(), $token)) {
+        http_response_code(403);
+        exit('Invalid request. Please go back and reload the page.');
+    }
+}
+
+// Gọi ở đầu trang cần đăng nhập. $role = 'Admin' nếu chỉ dành cho Staff
+function require_login(?string $role = null): void
+{
+    // Không cho trình duyệt lưu trang, để nút Back không xem lại được
+    header('Cache-Control: no-store, no-cache, must-revalidate');
+
+    if (!isset($_SESSION['user'])) {
+        redirect('login');
+    }
+
+    if ($role !== null && $_SESSION['user']['role'] !== $role) {
+        http_response_code(403);
+        exit('You do not have permission to open this page');
+    }
+}
+
