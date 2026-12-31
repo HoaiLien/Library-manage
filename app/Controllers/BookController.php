@@ -20,7 +20,7 @@ class BookController extends BaseController
             $books = $bookModel->getAll();
         }
 
-        view('books/index', compact('books'));
+        view('home/index', compact('books'));
     }
     // feature / View book list
     public function manage ():void {

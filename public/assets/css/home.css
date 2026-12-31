@@ -1,0 +1,155 @@
+header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+header nav a {
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #4e4742;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+header nav a:hover {
+    background: #9dbba6;
+}
+
+.container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.panel {
+    margin-bottom: 20px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #cec6bf;
+    border-radius: 16px;
+}
+
+.panel h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+#search {
+    box-sizing: border-box;
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 11px 14px;
+    border: 1px solid #cec6bf;
+    border-radius: 10px;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip {
+    padding: 6px 14px;
+    border: 0;
+    border-radius: 99px;
+    background: #f3ede8;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.chip.on {
+    background: #496553;
+    color: #fff;
+}
+
+.chip.good {
+    background: #d8efe2;
+    color: #103826;
+}
+
+.chip.warn {
+    background: #ffdad6;
+    color: #ba1a1a;
+}
+
+.shelf {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    padding: 0;
+    list-style: none;
+    align-items: stretch;
+}
+
+.shelf>li {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #cec6bf;
+    border-radius: 14px;
+    box-sizing: border-box;
+    min-width: 0;
+    height: 100%;
+}
+
+.shelf>li[hidden] {
+    display: none;
+}
+
+.shelf h2 {
+    margin: 0;
+    font-size: 18px;
+    min-height: 50px;
+}
+
+.shelf p {
+    margin: 0;
+    font-size: 13px;
+    min-height: 40px;
+}
+
+.shelf .cover {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.book-meta,
+.book-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.book-foot {
+    margin-top: auto;
+}
+
+.book-foot button {
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: #496553;
+    color: #fff;
+    cursor: pointer;
+}
+
+.book-foot button:disabled {
+    background: #e2dad2;
+    color: #4e4742;
+}
+
+.detail-link {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    color: #496553;
+    font-weight: 600;
+    text-decoration: none;
+}
